@@ -211,6 +211,8 @@ test
       .expect(file.exists)
       .ok()
       .navigateTo(`http://localhost:9090/browser`)
+      .expect(Selector(".overlay.active").exists)
+      .notOk({ timeout: 10000 })
       .click(test3BucketBrowseButton)
       .wait(1500)
       .click(Selector(".ReactVirtualized__Table__rowColumn").withText("home"))

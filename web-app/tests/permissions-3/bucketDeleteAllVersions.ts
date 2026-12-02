@@ -39,6 +39,8 @@ test
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
       .wait(1000)
       .navigateTo("http://localhost:9090/browser")
+      .expect(Selector(".overlay.active").exists)
+      .notOk({ timeout: 10000 })
       .click(testBucketBrowseButtonFor("bucketdelete3"))
       // Upload object to bucket
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
@@ -49,6 +51,8 @@ test
     );
     await t
       .useRole(roles.bucketReadWrite)
+      .expect(Selector(".overlay.active").exists)
+      .notOk({ timeout: 10000 })
       .typeText(elements.filterBuckets, "bucketdelete3")
       .click(testBucketBrowseButtonFor("bucketdelete3"))
       .click(

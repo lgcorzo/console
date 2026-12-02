@@ -43,6 +43,8 @@ test
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
       .wait(1000)
       .navigateTo("http://localhost:9090/browser")
+      .expect(Selector(".overlay.active").exists)
+      .notOk({ timeout: 10000 })
       .click(testBucketBrowseButtonFor("abucketrewind"))
       // Upload object to bucket
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
@@ -50,6 +52,8 @@ test
   })("Rewind works in bucket", async (t) => {
     await t
       .useRole(roles.bucketReadWrite)
+      .expect(Selector(".overlay.active").exists)
+      .notOk({ timeout: 10000 })
       .typeText(elements.filterBuckets, "abucketrewind")
       .click(testBucketBrowseButtonFor("abucketrewind"))
       .expect(elements.table.exists)

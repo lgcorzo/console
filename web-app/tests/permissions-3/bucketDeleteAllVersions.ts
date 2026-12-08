@@ -39,6 +39,7 @@ test
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
       .wait(1000)
       .navigateTo("http://localhost:9090/browser")
+      .click(acknowledgeButton)
       .expect(Selector(".overlay.active").exists)
       .notOk({ timeout: 10000 })
       .click(testBucketBrowseButtonFor("bucketdelete3"))
@@ -49,8 +50,11 @@ test
     const versionRows = Selector(
       "div.ReactVirtualized__Grid.ReactVirtualized__Table__Grid > div > div:nth-child(1)",
     );
+    await t.useRole(roles.bucketReadWrite);
+    if (await acknowledgeButton.exists) {
+      await t.click(acknowledgeButton);
+    }
     await t
-      .useRole(roles.bucketReadWrite)
       .expect(Selector(".overlay.active").exists)
       .notOk({ timeout: 10000 })
       .typeText(elements.filterBuckets, "bucketdelete3")

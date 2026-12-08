@@ -51,9 +51,11 @@ test
       .setFilesToUpload(elements.uploadInput, "../uploads/test.txt")
       .wait(1000);
   })("Rewind works in bucket", async (t) => {
+    await t.useRole(roles.bucketReadWrite);
+    if (await acknowledgeButton.exists) {
+      await t.click(acknowledgeButton);
+    }
     await t
-      .useRole(roles.bucketReadWrite)
-      .click(acknowledgeButton)
       .expect(Selector(".overlay.active").exists)
       .notOk({ timeout: 10000 })
       .typeText(elements.filterBuckets, "abucketrewind")

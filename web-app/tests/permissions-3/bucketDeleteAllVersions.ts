@@ -50,9 +50,11 @@ test
     const versionRows = Selector(
       "div.ReactVirtualized__Grid.ReactVirtualized__Table__Grid > div > div:nth-child(1)",
     );
+    await t.useRole(roles.bucketReadWrite);
+    if (await acknowledgeButton.exists) {
+      await t.click(acknowledgeButton);
+    }
     await t
-      .useRole(roles.bucketReadWrite)
-      .click(acknowledgeButton)
       .expect(Selector(".overlay.active").exists)
       .notOk({ timeout: 10000 })
       .typeText(elements.filterBuckets, "bucketdelete3")

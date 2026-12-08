@@ -211,6 +211,7 @@ test
       .expect(file.exists)
       .ok()
       .navigateTo(`http://localhost:9090/browser`)
+      .click(acknowledgeButton)
       .expect(Selector(".overlay.active").exists)
       .notOk({ timeout: 10000 })
       .click(test3BucketBrowseButton)

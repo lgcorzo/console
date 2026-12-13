@@ -17,7 +17,7 @@ require (
 	github.com/golang-jwt/jwt/v4 v4.5.2
 	github.com/google/uuid v1.6.0
 	github.com/jessevdk/go-flags v1.6.1
-	github.com/klauspost/compress v1.20.0
+	github.com/klauspost/compress v1.20.2
 	github.com/lgcorzo/cli v1.24.2-lgcorzo.1
 	github.com/lgcorzo/highwayhash v1.0.4-lgcorzo.1
 	github.com/lgcorzo/madmin-go/v3 v3.0.109-lgcorzo.1

@@ -7,7 +7,7 @@ require (
 	github.com/cheggaaa/pb/v3 v3.1.7
 	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/fatih/color v1.19.0
-	github.com/go-openapi/errors v0.22.8
+	github.com/go-openapi/errors v0.23.0
 	github.com/go-openapi/loads v0.25.0
 	github.com/go-openapi/runtime v0.28.0
 	github.com/go-openapi/spec v0.22.9

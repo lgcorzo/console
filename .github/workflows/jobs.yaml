@@ -29,16 +29,16 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
           version: v1.64.6
           install-mode: goinstall
@@ -55,7 +55,7 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Scanning code on ${{ matrix.os }}
         continue-on-error: false
         run: |
@@ -74,13 +74,13 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
         run: corepack enable
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: assets-cache
         name: Assets Cache
         with:
@@ -133,7 +133,7 @@ jobs:
     steps:
       # To build minio image, we need to clone the repository first
       - name: Clone github.com/lgcorzo/minio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: lgcorzo/minio
       - name: Check-out matching MinIO branch
@@ -149,7 +149,7 @@ jobs:
             (git fetch alt && git checkout "alt/$GH_BRANCH") || echo "$ALTREPO ($GH_BRANCH) not available, so keeping default repository/branch"
           fi
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go-minio
@@ -171,20 +171,20 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
             ./console
           key: ${{ runner.os }}-binary-${{ github.run_id }}
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: assets-cache
         name: Assets Cache
         with:
@@ -210,8 +210,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -222,7 +222,7 @@ jobs:
         run: |
           yarn add minio
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -261,8 +261,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -273,7 +273,7 @@ jobs:
         run: |
           yarn add minio
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -311,8 +311,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -322,7 +322,7 @@ jobs:
         continue-on-error: false
         run: |
           yarn add minio
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -360,8 +360,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -371,7 +371,7 @@ jobs:
         continue-on-error: false
         run: |
           yarn add minio
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -409,8 +409,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -420,7 +420,7 @@ jobs:
         continue-on-error: false
         run: |
           yarn add minio
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -455,8 +455,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -466,7 +466,7 @@ jobs:
         continue-on-error: false
         run: |
           yarn add minio
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -501,8 +501,8 @@ jobs:
         os: [ ubuntu-22.04 ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -512,7 +512,7 @@ jobs:
         continue-on-error: false
         run: |
           yarn add minio
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache
         with:
           path: |
@@ -551,10 +551,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -566,7 +566,7 @@ jobs:
         run: |
           make test-pkg
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache-pkg
         name: Coverage Cache Pkg
         with:
@@ -586,10 +586,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -601,7 +601,7 @@ jobs:
         run: |
           make test
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache-api
         name: Coverage Cache API
         with:
@@ -623,7 +623,7 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Clone github.com/lgcorzo/minio
         uses: actions/checkout@master
         with:
@@ -641,7 +641,7 @@ jobs:
             git remote add alt $ALTREPO
             (git fetch alt && git checkout "alt/$GH_BRANCH") || echo "$ALTREPO ($GH_BRANCH) not available, so keeping default repository/branch"
           fi
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: minio-latest-cache
         name: MinIO Latest Cache
         with:
@@ -649,7 +649,7 @@ jobs:
             ./minio
           key: ${{ runner.os }}-minio-latest-${{ hashFiles('./minio_repository/go.sum') }}
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -683,7 +683,7 @@ jobs:
           echo "Create the folder to put the all.out file"
           make test-integration MINIO_VERSION=$MINIO_VERSION;
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache
         name: Coverage Cache
         with:
@@ -704,19 +704,19 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
       - name: Check out gocovmerge as a nested repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: wadey/gocovmerge
           path: gocovmerge
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache
         name: Coverage Cache
         with:
@@ -724,7 +724,7 @@ jobs:
             ./integration/coverage/
           key: ${{ runner.os }}-coverage-2-${{ github.run_id }}
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache-api
         name: Coverage Cache API
         with:
@@ -732,7 +732,7 @@ jobs:
             ./api/coverage/
           key: ${{ runner.os }}-coverage-api-2-${{ github.run_id }}
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: coverage-cache-pkg
         name: Coverage Cache Pkg
         with:
@@ -820,13 +820,13 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
         run: corepack enable
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: assets-cache-istanbul-coverage
         name: Assets Cache Istanbul Coverage
         with:
@@ -873,20 +873,20 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache Istanbul Coverage
         with:
           path: |
             ./console
           key: ${{ runner.os }}-binary-istanbul-coverage-${{ github.run_id }}
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: assets-cache-istanbul-coverage
         name: Assets Cache Istanbul Coverage
         with:
@@ -913,10 +913,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -941,9 +941,9 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -968,10 +968,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -996,10 +996,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -1024,10 +1024,10 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
         id: go
@@ -1045,8 +1045,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Enable Corepack
@@ -1064,7 +1064,7 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Console Binary Cache Istanbul Coverage
         with:
           path: |

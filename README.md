@@ -23,20 +23,20 @@ This repository (`lgcorzo/console`) is actively maintained as a core component o
 1. **Full Supply-Chain Autonomy**: Zero reliance on upstream breaking license changes or unannounced deprecations. Maintain complete ownership of operational UI tools and management capabilities.
 2. **Dark Gravity Factory Core Integration**: Essential component powering graphical bucket policy management, IAM administration, and observability dashboards for high-throughput AI storage and automated agent pipelines.
 3. **Auditability & Security Maintenance**: Continuous vulnerability scanning and security patching designed to facilitate auditing and traceability.
-4. **Ecosystem Interoperability**: Direct seamless integration with all 38 repositories in `@lgcorzo` (MinIO Server, MC, KES, Operator, DirectPV, Console, SIMD acceleration libraries, etc.).
+4. **Ecosystem Interoperability**: Direct seamless integration with the `@lgcorzo` Sovereign Storage & Dark Gravity ecosystem (MinIO Server, MC, KES, Operator, DirectPV, Console, SIMD acceleration libraries, etc.).
 
 ---
 
-## 38-Repo Sovereign Ecosystem
+<!--DG:ECOSYSTEM-POINTER-->
+## Dark Gravity & Sovereign Storage Ecosystem
 
-| Category | Repositories |
-|---|---|
-| **Core Storage & Server** | `lgcorzo/minio`, `lgcorzo/console`, `lgcorzo/mc`, `lgcorzo/operator`, `lgcorzo/directpv`, `lgcorzo/kes` |
-| **SDKs & Clients** | `lgcorzo/minio-go`, `lgcorzo/minio-java`, `lgcorzo/minio-js`, `lgcorzo/minio-py`, `lgcorzo/minio-dotnet`, `lgcorzo/minio-cpp`, `lgcorzo/madmin-go` |
-| **High-Performance SIMD Libraries** | `lgcorzo/sha256-simd`, `lgcorzo/md5-simd`, `lgcorzo/blake2b-simd`, `lgcorzo/highwayhash`, `lgcorzo/simdjson-go` |
-| **Compression & Erasure Coding** | `lgcorzo/compress`, `lgcorzo/s2`, `lgcorzo/reed-solomon-simd`, `lgcorzo/klauspost-compress` |
-| **Security & Encryption** | `lgcorzo/sio-go`, `lgcorzo/kms-go`, `lgcorzo/pkg` |
-| **Infrastructure & Utilities** | `lgcorzo/cli`, `lgcorzo/elfloader`, `lgcorzo/filepath`, `lgcorzo/colorjson`, `lgcorzo/crc64nvme`, `lgcorzo/selfupdate`, `lgcorzo/websocket`, `lgcorzo/sidekick`, `lgcorzo/dsm-operator`, `lgcorzo/mcp-server` |
+This repository is an actively maintained component of the **@lgcorzo Sovereign Storage & Dark Gravity Portfolio** (`63` public repositories: `61` active + `2` archived; `22` non-fork + `41` forks, with `lgcorzo/kes` archived `FROZEN_READONLY`).
+
+Rather than duplicating the full multi-repository catalog inside each fork, the canonical, CI-verified repository map and fork governance policy are maintained in one place:
+- **Canonical Repository Map**: <https://lgcorzo.github.io/REPOSITORIES.md>
+- **Fork Governance & Policy**: <https://lgcorzo.github.io/fork-policy.html>
+- **Unified Ecosystem Portal**: <https://lgcorzo.github.io/start-here/>
+<!--/DG:ECOSYSTEM-POINTER-->
 
 ---
 

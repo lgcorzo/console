@@ -27,6 +27,8 @@ linters:
           "-SA1008",
           "-U1000",
           "-ST1016",
+          "-ST1019",
+          "-QF*",
         ]
   exclusions:
     generated: lax

@@ -33,12 +33,18 @@ linters:
     paths:
       - api/operations
     rules:
-      - text: "should have a package comment"
-      - text: "comment on exported function"
-      - text: "comment on exported type"
-      - text: "should have comment"
-      - text: "use leading k in Go names"
-      - text: "comment on exported const"
+      - path: (.+)\.go$
+        text: "should have a package comment"
+      - path: (.+)\.go$
+        text: "comment on exported function"
+      - path: (.+)\.go$
+        text: "comment on exported type"
+      - path: (.+)\.go$
+        text: "should have comment"
+      - path: (.+)\.go$
+        text: "use leading k in Go names"
+      - path: (.+)\.go$
+        text: "comment on exported const"
 formatters:
   enable:
     - gofmt
